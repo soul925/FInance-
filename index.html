@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FinFlow — Personal Finance</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-icon">₹</span>
+    <span class="logo-text">FinFlow</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-page="dashboard">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Dashboard
+    </a>
+    <a href="#" class="nav-item" data-page="transactions">
+      <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      Transactions
+    </a>
+    <a href="#" class="nav-item" data-page="analytics">
+      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Analytics
+    </a>
+    <a href="#" class="nav-item" data-page="budget">
+      <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      Budget
+    </a>
+    <a href="#" class="nav-item" data-page="loans">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      Loans
+    </a>
+    <a href="#" class="nav-item" data-page="goals">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      Goals
+    </a>
+    <a href="#" class="nav-item" data-page="investments">
+      <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      Investments
+    </a>
+    <a href="#" class="nav-item" data-page="networth">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Net Worth
+    </a>
+    <a href="#" class="nav-item" data-page="bills">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Bills
+    </a>
+    <a href="#" class="nav-item" data-page="categories">
+      <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+      Categories
+    </a>
+    <a href="#" class="nav-item" data-page="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      Settings
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="btn-export" onclick="exportJSON()">⬇ Backup</button>
+    <button class="btn-export" onclick="document.getElementById('importFile').click()">⬆ Restore</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)"/>
+  </div>
+</aside>
+
+<!-- MOBILE HEADER -->
+<header class="mobile-header">
+  <button class="hamburger" id="hamburger" onclick="toggleSidebar()">
+    <span></span><span></span><span></span>
+  </button>
+  <span class="mobile-logo">₹ FinFlow</span>
+  <button class="btn-add-mobile" onclick="openAddTransaction()">+</button>
+</header>
+
+<!-- OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<!-- MAIN CONTENT -->
+<main class="main" id="main">
+
+  <!-- ============================== DASHBOARD ============================== -->
+  <section class="page active" id="page-dashboard">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-sub" id="dashMonthLabel">Current Month Overview</p>
+      </div>
+      <div class="header-actions">
+        <select id="dashMonthFilter" onchange="renderDashboard()">
+          <!-- Populated by JS -->
+        </select>
+        <button class="btn-primary" onclick="openAddTransaction()">+ Add Transaction</button>
+      </div>
+    </div>
+
+    <!-- Health Score Banner -->
+    <div class="health-banner" id="healthBanner">
+      <div class="health-label">Financial Health</div>
+      <div class="health-score-wrap">
+        <span class="health-score" id="healthScore">--</span>
+        <span class="health-badge" id="healthBadge">--</span>
+      </div>
+      <div class="health-bars">
+        <div class="health-bar-item">
+          <span>Savings Rate</span>
+          <div class="mini-bar"><div id="hbSavings" style="width:0%"></div></div>
+          <span id="hbSavingsVal">--%</span>
+        </div>
+        <div class="health-bar-item">
+          <span>Debt Ratio</span>
+          <div class="mini-bar"><div id="hbDebt" style="width:0%"></div></div>
+          <span id="hbDebtVal">--%</span>
+        </div>
+        <div class="health-bar-item">
+          <span>Emergency Fund</span>
+          <div class="mini-bar"><div id="hbEmergency" style="width:0%"></div></div>
+          <span id="hbEmergencyVal">--%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid" id="kpiGrid">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Charts Row -->
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3 class="chart-title">Income vs Expenses</h3>
+        <canvas id="incomeExpenseChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3 class="chart-title">Expense Breakdown</h3>
+        <canvas id="expensePieChart"></canvas>
+      </div>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3 class="chart-title">Monthly Savings Trend</h3>
+        <canvas id="savingsTrendChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3 class="chart-title">Top Spending Categories</h3>
+        <canvas id="topCategoriesChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Recent Transactions</h3>
+        <a href="#" onclick="switchPage('transactions')" class="link">View All</a>
+      </div>
+      <div id="recentTransactions"></div>
+    </div>
+  </section>
+
+  <!-- ============================== TRANSACTIONS ============================== -->
+  <section class="page" id="page-transactions">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Transactions</h1>
+        <p class="page-sub" id="txnCount">0 transactions</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary" onclick="exportCSV()">⬇ CSV</button>
+        <button class="btn-primary" onclick="openAddTransaction()">+ Add</button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar card">
+      <input type="text" id="searchTxn" placeholder="🔍 Search transactions..." oninput="renderTransactions()" />
+      <select id="filterMonth" onchange="renderTransactions()">
+        <option value="">All Months</option>
+      </select>
+      <select id="filterYear" onchange="renderTransactions()">
+        <option value="">All Years</option>
+      </select>
+      <select id="filterCategory" onchange="renderTransactions()">
+        <option value="">All Categories</option>
+      </select>
+      <select id="filterType" onchange="renderTransactions()">
+        <option value="">All Types</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <div id="transactionList"></div>
+    </div>
+  </section>
+
+  <!-- ============================== ANALYTICS ============================== -->
+  <section class="page" id="page-analytics">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Analytics</h1>
+      </div>
+      <div class="header-actions">
+        <select id="analyticsYear" onchange="renderAnalytics()">
+        </select>
+      </div>
+    </div>
+    <div class="kpi-grid" id="analyticsKpi"></div>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3 class="chart-title">Yearly Income vs Expenses</h3>
+        <canvas id="yearlyIEChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3 class="chart-title">Monthly Spending Trend</h3>
+        <canvas id="monthlySpendChart"></canvas>
+      </div>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3 class="chart-title">Yearly Savings Trend</h3>
+        <canvas id="yearlySavingsChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3 class="chart-title">Category Breakdown</h3>
+        <canvas id="analyticsPieChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== BUDGET ============================== -->
+  <section class="page" id="page-budget">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Budget Planner</h1>
+        <p class="page-sub" id="budgetMonthLabel"></p>
+      </div>
+      <div class="header-actions">
+        <select id="budgetMonthFilter" onchange="renderBudget()"></select>
+        <button class="btn-primary" onclick="openBudgetModal()">+ Set Budget</button>
+      </div>
+    </div>
+    <div id="budgetList"></div>
+  </section>
+
+  <!-- ============================== LOANS ============================== -->
+  <section class="page" id="page-loans">
+    <div class="page-header">
+      <div><h1 class="page-title">Loan Tracker</h1></div>
+      <button class="btn-primary" onclick="openLoanModal()">+ Add Loan</button>
+    </div>
+    <div id="loanList"></div>
+    <div class="charts-grid" id="loanChartsArea"></div>
+  </section>
+
+  <!-- ============================== GOALS ============================== -->
+  <section class="page" id="page-goals">
+    <div class="page-header">
+      <div><h1 class="page-title">Savings Goals</h1></div>
+      <button class="btn-primary" onclick="openGoalModal()">+ Add Goal</button>
+    </div>
+    <div class="goals-grid" id="goalsList"></div>
+  </section>
+
+  <!-- ============================== INVESTMENTS ============================== -->
+  <section class="page" id="page-investments">
+    <div class="page-header">
+      <div><h1 class="page-title">Investments</h1></div>
+      <button class="btn-primary" onclick="openInvestmentModal()">+ Add Investment</button>
+    </div>
+    <div class="kpi-grid" id="investKpi"></div>
+    <div class="card" style="margin-top:1rem">
+      <div id="investmentList"></div>
+    </div>
+  </section>
+
+  <!-- ============================== NET WORTH ============================== -->
+  <section class="page" id="page-networth">
+    <div class="page-header">
+      <div><h1 class="page-title">Net Worth</h1></div>
+      <button class="btn-primary" onclick="openNetWorthModal()">+ Update Assets</button>
+    </div>
+    <div class="kpi-grid" id="networthKpi"></div>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3 class="chart-title">Assets vs Liabilities</h3>
+        <canvas id="networthBarChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3 class="chart-title">Net Worth Growth</h3>
+        <canvas id="networthGrowthChart"></canvas>
+      </div>
+    </div>
+    <div class="nw-detail-grid" id="nwDetailGrid"></div>
+  </section>
+
+  <!-- ============================== BILLS ============================== -->
+  <section class="page" id="page-bills">
+    <div class="page-header">
+      <div><h1 class="page-title">Bills & Subscriptions</h1></div>
+      <button class="btn-primary" onclick="openBillModal()">+ Add Bill</button>
+    </div>
+    <div class="bills-sections" id="billsSections"></div>
+  </section>
+
+  <!-- ============================== CATEGORIES ============================== -->
+  <section class="page" id="page-categories">
+    <div class="page-header">
+      <div><h1 class="page-title">Categories</h1></div>
+      <button class="btn-primary" onclick="openCategoryModal()">+ Add Category</button>
+    </div>
+    <div class="card">
+      <div id="categoriesList"></div>
+    </div>
+  </section>
+
+  <!-- ============================== SETTINGS ============================== -->
+  <section class="page" id="page-settings">
+    <div class="page-header">
+      <div><h1 class="page-title">Settings</h1></div>
+    </div>
+    <div class="settings-grid">
+      <div class="card settings-card">
+        <h3>Financial Targets</h3>
+        <div class="form-group">
+          <label>Monthly Salary Target (₹)</label>
+          <input type="number" id="settingSalary" placeholder="e.g. 47500"/>
+        </div>
+        <div class="form-group">
+          <label>Monthly Savings Goal (%)</label>
+          <input type="number" id="settingSavingsPct" placeholder="e.g. 20"/>
+        </div>
+        <div class="form-group">
+          <label>Emergency Fund Target (₹)</label>
+          <input type="number" id="settingEmergency" placeholder="e.g. 100000"/>
+        </div>
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="settingName" placeholder="Your Name"/>
+        </div>
+        <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
+      </div>
+      <div class="card settings-card">
+        <h3>Data Management</h3>
+        <div class="data-actions">
+          <button class="btn-secondary" onclick="exportCSV()">⬇ Export CSV</button>
+          <button class="btn-secondary" onclick="exportJSON()">⬇ Export JSON Backup</button>
+          <button class="btn-secondary" onclick="document.getElementById('importFile').click()">⬆ Import JSON Backup</button>
+          <button class="btn-danger" onclick="clearAllData()">🗑 Clear All Data</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================== MODALS ============================== -->
+
+<!-- Transaction Modal -->
+<div class="modal-overlay" id="txnModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="txnModalTitle">Add Transaction</h2>
+      <button class="modal-close" onclick="closeModal('txnModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Date *</label>
+        <input type="date" id="txnDate"/>
+      </div>
+      <div class="form-group">
+        <label>Category *</label>
+        <select id="txnCategory"></select>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <input type="text" id="txnDesc" placeholder="e.g. Monthly salary, Rent payment..."/>
+      </div>
+      <div class="form-group">
+        <label>Amount * <span class="hint">(+ for income, − for expense)</span></label>
+        <input type="number" id="txnAmount" placeholder="e.g. +47500 or -5000" step="0.01"/>
+      </div>
+      <div class="form-row">
+        <button class="btn-secondary" onclick="closeModal('txnModal')">Cancel</button>
+        <button class="btn-primary" onclick="saveTransaction()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Budget Modal -->
+<div class="modal-overlay" id="budgetModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Set Budget</h2>
+      <button class="modal-close" onclick="closeModal('budgetModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Category</label>
+        <select id="budgetCategory"></select>
+      </div>
+      <div class="form-group">
+        <label>Month</label>
+        <input type="month" id="budgetMonth"/>
+      </div>
+      <div class="form-group">
+        <label>Budget Amount (₹)</label>
+        <input type="number" id="budgetAmount" placeholder="e.g. 5000"/>
+      </div>
+      <div class="form-row">
+        <button class="btn-secondary" onclick="closeModal('budgetModal')">Cancel</button>
+        <button class="btn-primary" onclick="saveBudget()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Loan Modal -->
+<div class="modal-overlay" id="loanModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="loanModalTitle">Add Loan</h2>
+      <button class="modal-close" onclick="closeModal('loanModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Loan Name *</label>
+        <input type="text" id="loanName" placeholder="e.g. Education Loan"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Principal (₹) *</label>
+          <input type="number" id="loanPrincipal"/>
+        </div>
+        <div class="form-group">
+          <label>Interest Rate (% p.a.) *</label>
+          <input type="number" id="loanRate" step="0.01"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>EMI (₹) *</label>
+          <input type="number" id="loanEMI"/>
+        </div>
+        <div class="form-group">
+          <label>Tenure (months) *</label>
+          <input type="number" id="loanTenure"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Start Date *</label>
+        <input type="date" id="loanStart"/>
+      </div>
+      <div class="form-group">
+        <label>EMIs Paid So Far</label>
+        <input type="number" id="loanPaid" value="0"/>
+      </div>
+      <div class="form-row">
+        <button class="btn-secondary" onclick="closeModal('loanModal')">Cancel</button>
+        <button class="btn-primary" onclick="saveLoan()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Goal Modal -->
+<div class="modal-overlay" id="goalModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="goalModalTitle">Add Goal</h2>
+      <button class="modal-close" onclick="closeModal('goalModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Goal Name *</label>
+        <input type="text" id="goalName" placeholder="e.g. Emergency Fund"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Target Amount (₹) *</label>
+          <input type="number" id="goalTarget"/>
+        </div>
+        <div class="form-group">
+          <label>Current Amount (₹)</label>
+          <input type="number" id="goalCurrent" value="0"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Target Date *</label>
+        <input type="date" id="goalDate"/>
+      </div>
+      <div class="form-group">
+        <label>Monthly Contribution (₹)</label>
+        <input type="number" id="goalMonthly" placeholder="Optional"/>
+      </div>
+      <div class="form-row">
+        <button class="btn-secondary" onclick="closeModal('goalModal')">Cancel</button>
+        <button class="btn-primary" onclick="saveGoal()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Investment Modal -->
+<div class="modal-overlay" id="investModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="investModalTitle">Add Investment</h2>
+      <button class="modal-close" onclick="closeModal('investModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Investment Name *</label>
+        <input type="text" id="investName" placeholder="e.g. Parag Parikh Flexi Cap"/>
+      </div>
+      <div class="form-group">
+        <label>Type</label>
+        <select id="investType">
+          <option>Mutual Fund</option>
+          <option>Fixed Deposit</option>
+          <option>Recurring Deposit</option>
+          <option>Stocks</option>
+          <option>Gold</option>
+          <option>PPF</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Invested Amount (₹) *</label>
+          <input type="number" id="investAmount"/>
+        </div>
+        <div class="form-group">
+          <label>Current Value (₹)</label>
+          <input type="number" id="investCurrent"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="investDate"/>
+      </div>
+      <div class="form-row">
+        <button class="btn-secondary" onclick="closeModal('investModal')">Cancel</button>
+        <button class="btn-primary" onclick="saveInvestment()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Net Worth Modal -->
+<div class="modal-overlay" id="nwModal">
+  <div class="modal modal-wide">
+    <div class="modal-header">
+      <h2>Update Assets & Liabilities</h2>
+      <button class="modal-close" onclick="closeModal('nwModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <h4 class="section-label">Assets</h4>
+      <div class="form-row">
+        <div class="form-group"><label>Cash (₹)</label><input type="number" id="nwCash" value="0"/></div>
+        <div class="form-group"><label>Bank Balance (₹)</label><input type="number" id="nwBank" value="0"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Vehicle Value (₹)</label><input type="number" id="nwVehicle" value="0"/></div>
+        <div class="form-group"><label>Gold Value (₹)</label><input type="number" id="nwGold" value="0"/></div>
+      </div>
+      <div class="form-group"><label>Other Assets (₹)</label><input type="number" id="nwOther" value="0"/></div>
+      <h4 class="section-label" style="margin-top:1rem">Liabilities</h4>
+      <p class="hint" style="margin-bottom:.5rem">Loans are automatically included from Loan Tracker</p>
+      <div class="form-group"><label>Other Liabilities (₹)</label><input type="number" id="nwOtherLiab" value="0"/></div>
+      <div class="form-row">
+        <button class="btn-secondary" onclick="closeModal('nwModal')">Cancel</button>
+        <button class="btn-primary" onclick="saveNetWorth()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bill Modal -->
+<div class="modal-overlay" id="billModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="billModalTitle">Add Bill</h2>
+      <button class="modal-close" onclick="closeModal('billModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Bill Name *</label>
+        <input type="text" id="billName" placeholder="e.g. Netflix, Mobile Recharge"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Amount (₹) *</label>
+          <input type="number" id="billAmount"/>
+        </div>
+        <div class="form-group">
+          <label>Due Day of Month *</label>
+          <input type="number" id="billDay" min="1" max="31" placeholder="e.g. 5"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="billCategory">
+          <option>Utilities</option>
+          <option>Entertainment</option>
+          <option>Insurance</option>
+          <option>EMI</option>
+          <option>Subscription</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <button class="btn-secondary" onclick="closeModal('billModal')">Cancel</button>
+        <button class="btn-primary" onclick="saveBill()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Category Modal -->
+<div class="modal-overlay" id="categoryModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="catModalTitle">Add Category</h2>
+      <button class="modal-close" onclick="closeModal('categoryModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Category Name *</label>
+        <input type="text" id="catName" placeholder="e.g. Gym, Side Income"/>
+      </div>
+      <div class="form-group">
+        <label>Type</label>
+        <select id="catType">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+          <option value="both">Both</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <button class="btn-secondary" onclick="closeModal('categoryModal')">Cancel</button>
+        <button class="btn-primary" onclick="saveCategory()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
